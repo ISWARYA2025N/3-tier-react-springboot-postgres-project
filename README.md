@@ -711,8 +711,8 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 ## 👨‍💻 Author
 
 **Your Name**
-- GitHub: https://github.com/Yeshankroy
-- LinkedIn: https://www.linkedin.com/in/yeshank-roy-0406691bb
+- GitHub: https://github.com/ISWARYA2025N
+- LinkedIn: https://www.linkedin.com/in/
 
 ---
 
