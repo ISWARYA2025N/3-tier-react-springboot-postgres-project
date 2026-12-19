@@ -712,7 +712,7 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 
 **Your Name**
 - GitHub: https://github.com/ISWARYA2025N
-- LinkedIn: https://www.linkedin.com/in/
+- LinkedIn: https://www.linkedin.com/in/iswarya-n-3aa24a265
 
 ---
 
@@ -728,7 +728,8 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 
 ## 📞 Support
 
-For support, email yeshankroy@gmail.com or open an issue in the repository.
+For support, email @gmail.com or open an issue in the repository.
+email: niswarya2021@gmail.com
 
 ---
 
