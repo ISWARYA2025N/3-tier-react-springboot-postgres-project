@@ -15,11 +15,7 @@ services:
       - "5432:5432"
     networks:
       - app-network
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U appuser"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
+    
     restart: unless-stopped
 
 
@@ -28,13 +24,11 @@ services:
       context: ./backend
     container_name: three-tier-backend
     environment:
-      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/appdb
+      SPRING_DATASOURCE_URL: jdbc:postgresql://three-tier-db:5432/appdb
       SPRING_DATASOURCE_USERNAME: appuser
       SPRING_DATASOURCE_PASSWORD: apppassword
       SPRING_JPA_HIBERNATE_DDL_AUTO: update
-    depends_on:
-      db:
-        condition: service_healthy
+   
     ports:
       - "8080:8080"
     networks:
@@ -46,8 +40,7 @@ services:
     build:
       context: ./frontend
     container_name: three-tier-frontend
-    depends_on:
-      - backend
+    
     ports:
       - "3000:80"
     networks:
