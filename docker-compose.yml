@@ -1,56 +1,52 @@
 version: "3.8"
 
 services:
-
   db:
-    image: postgres:15-alpine
+    image: postgres:latest
     container_name: three-tier-db
     environment:
-      POSTGRES_DB: appdb
+      POSTGRES_DB: testdb
       POSTGRES_USER: appuser
       POSTGRES_PASSWORD: apppassword
     volumes:
-      - postgres_data:/var/lib/postgresql/data
+      - postgres_data1:/var/lib/postgresql
     ports:
       - "5432:5432"
     networks:
-      - app-network
-    
+      app-network:
     restart: unless-stopped
-
 
   backend:
     build:
       context: ./backend
     container_name: three-tier-backend
     environment:
-      SPRING_DATASOURCE_URL: jdbc:postgresql://three-tier-db:5432/appdb
-      SPRING_DATASOURCE_USERNAME: appuser
-      SPRING_DATASOURCE_PASSWORD: apppassword
+      SPRING_DATASOURCE_URL: jdbc:postgresql://aws-1-eu-west-1.pooler.supabase.com:5432/postgres
+      SPRING_DATASOURCE_USERNAME: postgres.stkdeuuiwduvtbxatkfr
+      SPRING_DATASOURCE_PASSWORD: "${PASSWORD}"
       SPRING_JPA_HIBERNATE_DDL_AUTO: update
-   
     ports:
       - "8080:8080"
     networks:
-      - app-network
+      app-network:
     restart: unless-stopped
-
 
   frontend:
     build:
       context: ./frontend
     container_name: three-tier-frontend
-    
     ports:
-      - "3000:80"
+      - "3001:80"
     networks:
-      - app-network
+      app-network:
     restart: unless-stopped
 
 
 volumes:
-  postgres_data:
+  postgres_data1:
+
 
 networks:
   app-network:
     driver: bridge
+
